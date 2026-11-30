@@ -45,7 +45,7 @@ struct Registro{
         return year * 10000 + monthNum * 100 + day;
     }
 
-    //orden: ip numerica -> fecha -> hora -> mensaje
+    //orden: ip numerica, fecha, hora,  mensaje
     bool operator<(const Registro& other) const{
         if(ip != other.ip) return ip < other.ip;
         if(dateKey() != other.dateKey()) return dateKey() < other.dateKey();
