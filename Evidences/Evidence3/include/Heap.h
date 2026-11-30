@@ -29,12 +29,10 @@ public:
     int size() const;
     bool empty() const;
     int height() const;
-
     long long getComparisons() const;
-    void resetComparisons();
 };
 
-//subir
+//subir elemento
 template <typename T, typename Compare>
 void Heap<T, Compare>::siftUp(int index){
     while(index > 0){
@@ -49,7 +47,7 @@ void Heap<T, Compare>::siftUp(int index){
     }
 }
 
-//bajar
+//bajar elemento
 template <typename T, typename Compare>
 void Heap<T, Compare>::siftDown(int index){
     int n= static_cast<int>(data.size());
@@ -79,8 +77,7 @@ void Heap<T, Compare>::siftDown(int index){
 template <typename T, typename Compare>
 Heap<T, Compare>::Heap(const vector<T>& list) : data(list), comparisons(0){
     int n= static_cast<int>(data.size());
-    int lastParent= n / 2 - 1;
-    for(int parent= lastParent; parent >= 0; parent--){
+    for(int parent= n / 2 - 1; parent >= 0; parent--){
         siftDown(parent);
     }
 }
@@ -93,21 +90,15 @@ void Heap<T, Compare>::push(const T& item){
 
 template <typename T, typename Compare>
 void Heap<T, Compare>::pop(){
-    if(data.empty()){
-        throw out_of_range("El Heap esta vacio");
-    }
+    if(data.empty()) throw out_of_range("El Heap esta vacio");
     data[0]= data.back();
     data.pop_back();
-    if(!data.empty()){
-        siftDown(0);
-    }
+    if(!data.empty()) siftDown(0);
 }
 
 template <typename T, typename Compare>
 const T& Heap<T, Compare>::top() const{
-    if(data.empty()){
-        throw out_of_range("El Heap esta vacio");
-    }
+    if(data.empty()) throw out_of_range("El Heap esta vacio");
     return data[0];
 }
 
@@ -137,17 +128,15 @@ long long Heap<T, Compare>::getComparisons() const{
     return comparisons;
 }
 
-template <typename T, typename Compare>
-void Heap<T, Compare>::resetComparisons(){
-    comparisons= 0;
-}
-
-//heap sort usando clase heap
+//heap sort usando la clase Heap
 template <typename T, typename Compare = greater<T>>
-long long heapSort(vector<T>& list, Compare = Compare()){
+long long heapSort(vector<T>& list, Compare = Compare(), int* outHeight = nullptr){
     Heap<T, Compare> heap;
     for(size_t i= 0; i < list.size(); i++){
         heap.push(list[i]);
+    }
+    if(outHeight != nullptr){
+        *outHeight= heap.height();
     }
     for(size_t i= 0; i < list.size(); i++){
         list[i]= heap.top();
