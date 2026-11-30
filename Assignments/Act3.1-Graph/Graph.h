@@ -5,6 +5,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <queue>
 #include "Edge.h"
 using namespace std;
 
@@ -18,6 +19,7 @@ public:
     void addVertex(string vertex);
     void addEdge(Edge edge);
     void print();
+    void BFS(string vertex);
 };
 
 int Graph::findVertex(string vertex) {
@@ -39,6 +41,33 @@ void Graph::print() {
         }
         cout << endl;
     }
+}
+
+void Graph::BFS(string vertex){
+    int startIndex= findVertex(vertex);
+
+    if (startIndex == -1){
+        throw invalid_argument("El vertice inicial no existe");
+    }
+
+    vector<bool> status(vertices.size(), false);
+    queue<int> q;
+
+    status[startIndex] = true;
+    q.push(startIndex);
+
+    while (!q.empty()){
+        startIndex = q.front();
+        q.pop();
+        for (auto neighbor : adjList[startIndex]){
+            int neighborIndex = findVertex(neighbor.target);
+            if (!status[neighborIndex]){
+                q.push(neighborIndex);
+                status[neighborIndex = true];
+            }
+        }
+    }
+
 }
 
 
