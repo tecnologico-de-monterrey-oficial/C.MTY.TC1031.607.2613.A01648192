@@ -39,7 +39,6 @@ int main(){
         bool opcionValida= false;
         do{
             try{
-                cout<<"\n--- MENU PRIORITY QUEUE ---"<<endl;
                 cout<<"1. Insertar valor (push)"<<endl;
                 cout<<"2. Eliminar tope (pop)"<<endl;
                 cout<<"3. Consultar tope (top)"<<endl;
