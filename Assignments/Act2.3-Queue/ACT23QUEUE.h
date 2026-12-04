@@ -29,7 +29,7 @@ template <typename T>
 T Queue<T>::pop(){ //Gemini me hizo la sugerencia de pop tipo T
     if(head != nullptr){
         T data= head->data;
-        if(head==tail){
+        if(head== tail){
             Node<T>* aux= head;
             delete aux;
             head= nullptr;
