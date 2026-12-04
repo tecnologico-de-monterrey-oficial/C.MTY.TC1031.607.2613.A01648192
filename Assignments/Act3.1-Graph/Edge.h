@@ -1,11 +1,13 @@
-#pragma once
-#include <string>
+#ifndef EDGE_H
+#define EDGE_H
 
-using namespace std;
-
-struct Edge {
-    string source;
-    string target;
+template <typename T>
+struct Edge{
+    T source;
+    T target;
     int weight;
-    Edge() : source(""), target(""), weight(0) {};
+    Edge(): source(T()), target(T()), weight(0){}
+    Edge(T source, T target, int weight): source(source), target(target), weight(weight){}
 };
+
+#endif
