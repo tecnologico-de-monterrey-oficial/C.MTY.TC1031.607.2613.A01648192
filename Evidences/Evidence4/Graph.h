@@ -55,13 +55,14 @@ private:
     vector<string> normNames;
     vector<vector<Edge>> adjList;
 
+    bool comesBefore(int a, int b) const;
     void dfsHelper(int curr, vector<bool>& visited, vector<int>& order);
     vector<int> getSortedNeighbors(int u);
 
 public:
     Graph(){}
     int addVertex(const string& city, const string& normalized);
-    bool hasEdge(int src, int dest);
+    bool hasEdge(int src, int dest) const;
     void addEdge(int src, int dest, bool hasTrain, int trainTime, int trainDist,
                  bool hasCar, int carTime, int carDist);
     int getNumVertices() const { return (int)cityNames.size(); }
@@ -75,6 +76,13 @@ public:
     DijkstraResult dijkstra(int start, int end, bool useTrain, bool byDistance);
 };
 
+bool Graph::comesBefore(int a, int b) const{
+    if(normNames[a] != normNames[b]){
+        return normNames[a] < normNames[b];
+    }
+    return cityNames[a] < cityNames[b];
+}
+
 int Graph::addVertex(const string& city, const string& normalized){
     cityNames.push_back(city);
     normNames.push_back(normalized);
@@ -82,7 +90,7 @@ int Graph::addVertex(const string& city, const string& normalized){
     return (int)cityNames.size() - 1;
 }
 
-bool Graph::hasEdge(int src, int dest){
+bool Graph::hasEdge(int src, int dest) const{
     if(src < 0 || src >= (int)adjList.size()) return false;
     for(int i= 0; i<(int)adjList[src].size(); i++){
         if(adjList[src][i].dest == dest){
@@ -110,7 +118,7 @@ vector<int> Graph::getSortedNeighbors(int u){
     for(int i= 1; i<(int)neighbors.size(); i++){
         int key= neighbors[i];
         int j= i - 1;
-        while(j >= 0 && normNames[neighbors[j]] > normNames[key]){
+        while(j >= 0 && comesBefore(key, neighbors[j])){
             neighbors[j + 1]= neighbors[j];
             j--;
         }
