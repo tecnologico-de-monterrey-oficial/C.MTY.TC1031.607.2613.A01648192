@@ -30,6 +30,7 @@ string trimString(const string& s){
     while(end >= start && (s[end] == ' ' || s[end] == '\t' || s[end] == '\r' || s[end] == '\n')){
         end--;
     }
+    if(start > end) return "";
     return s.substr(start, end - start + 1);
 }
 
@@ -53,10 +54,12 @@ string normalizeCity(const string& input){
             else if(c2 == 0x87 || c2 == 0xA7) out+= 'c';
             else if((c2 >= 0x88 && c2 <= 0x8B) || (c2 >= 0xA8 && c2 <= 0xAB)) out+= 'e';
             else if((c2 >= 0x8C && c2 <= 0x8F) || (c2 >= 0xAC && c2 <= 0xAF)) out+= 'i';
+            else if(c2 == 0x90 || c2 == 0xB0) out+= 'd';
             else if(c2 == 0x91 || c2 == 0xB1) out+= 'n';
             else if((c2 >= 0x92 && c2 <= 0x96) || c2 == 0x98 || (c2 >= 0xB2 && c2 <= 0xB6) || c2 == 0xB8) out+= 'o';
             else if((c2 >= 0x99 && c2 <= 0x9C) || (c2 >= 0xB9 && c2 <= 0xBC)) out+= 'u';
             else if(c2 == 0x9D || c2 == 0xBD || c2 == 0xBF) out+= 'y';
+            else if(c2 == 0x9E || c2 == 0xBE) out+= "th";
             else if(c2 == 0x9F) out+= "ss";
             i+= 2;
         }else if(c == 0xC4 && i + 1 < (int)s.size()){
@@ -136,8 +139,14 @@ bool parseTimeMinutes(const string& str, int& totalMinutes){
         if(mStr[i] < '0' || mStr[i] > '9') return false;
     }
 
-    int hours= stoi(hStr);
-    int mins= stoi(mStr);
+    int hours= 0;
+    int mins= 0;
+    try{
+        hours= stoi(hStr);
+        mins= stoi(mStr);
+    }catch(...){
+        return false;
+    }
     if(mins < 0 || mins > 59) return false;
 
     totalMinutes= hours * 60 + mins;
@@ -182,6 +191,11 @@ void loadCSV(const string& filename, vector<Ruta>& rutas, HashTable& cityTable, 
 
     while(getline(file, line)){
         lineNumber++;
+        if(lineNumber == 2 && line.size() >= 3 &&
+           (unsigned char)line[0] == 0xEF && (unsigned char)line[1] == 0xBB && (unsigned char)line[2] == 0xBF){
+            line= line.substr(3);
+        }
+
         if(trimString(line).empty()){
             readRows++;
             discardedRows++;

@@ -20,17 +20,18 @@ private:
     int m;
     int n;
     int rehashes;
+    bool simpleHash;
 
     bool isPrime(int num);
     int nextPrime(int num);
-    int hashFunction(const string& key, int mod);
+    int hashFunction(const string& key, int mod) const;
     void rehash();
 
 public:
-    HashTable(int initialSize= 11);
+    HashTable(int initialSize= 11, bool useSimpleHash= false);
     void insert(const string& key, int value);
-    int search(const string& key, int& comparisons);
-    int search(const string& key);
+    int search(const string& key, int& comparisons) const;
+    int search(const string& key) const;
     int getM() const { return m; }
     int getN() const { return n; }
     double getAlpha() const { return (double)n / m; }
@@ -40,10 +41,11 @@ public:
     void printStats() const;
 };
 
-HashTable::HashTable(int initialSize){
+HashTable::HashTable(int initialSize, bool useSimpleHash){
     m= initialSize;
     n= 0;
     rehashes= 0;
+    simpleHash= useSimpleHash;
     table.resize(m);
 }
 
@@ -67,7 +69,11 @@ int HashTable::nextPrime(int num){
     return candidate;
 }
 
-int HashTable::hashFunction(const string& key, int mod){
+int HashTable::hashFunction(const string& key, int mod) const{
+    if(key.empty()) return 0;
+    if(simpleHash){
+        return ((unsigned char)key[0]) % mod;
+    }
     unsigned long long h= 0;
     for(int i= 0; i<(int)key.size(); i++){
         h= (h * 31 + (unsigned char)key[i]) % mod;
@@ -105,7 +111,7 @@ void HashTable::insert(const string& key, int value){
     }
 }
 
-int HashTable::search(const string& key, int& comparisons){
+int HashTable::search(const string& key, int& comparisons) const{
     comparisons= 0;
     int idx= hashFunction(key, m);
     for(auto it= table[idx].begin(); it != table[idx].end(); ++it){
@@ -117,7 +123,7 @@ int HashTable::search(const string& key, int& comparisons){
     return -1;
 }
 
-int HashTable::search(const string& key){
+int HashTable::search(const string& key) const{
     int comps= 0;
     return search(key, comps);
 }
