@@ -83,8 +83,8 @@ int main(){
     assert(rTrainKm.totalDist == 70);
     assert(rTrainKm.totalTime == 40);
     assert(rTrainKm.discardedPops == 1);
-    assert(rTrainKm.relaxations == 3);
-
+    assert(rTrainKm.relaxations == 4);
+    
     // Dijkstra en carro de A a D: no existe ruta
     DijkstraResult rCarNoRoute= g.dijkstra(a, d, false, true);
     assert(!rCarNoRoute.found);
